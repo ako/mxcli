@@ -1,0 +1,12 @@
+-- ako/mxcli#3086 (mendixlabs/mxcli#2148): a page whose Layout names a layout the
+-- project does not have (misspelt name or module) passed check -p, while exec
+-- refused it after writing the page's folder.
+--
+-- Run: mxcli check 3086-page-layout.mdl -p <app>.mpr --references -> passes
+--      uncomment the refused page: check reports "which was not found"
+mdl 1;
+
+create module BugTest3086;
+
+-- Refused (--references): create page BugTest3086.Broken ( Title: 'Broken', Layout: Atlas_Core.PopupLayoutz ) { dynamictext txtA (Content: 'x') };
+create page BugTest3086.Home ( Title: 'Home', Layout: Atlas_Core.PopupLayout ) { dynamictext txtA (Content: 'x') };

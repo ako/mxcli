@@ -1155,6 +1155,13 @@ func validateWithContext(ctx *ExecContext, stmt ast.Statement, sc *scriptContext
 			return mdlerrors.NewValidationf("page '%s' has reference errors:\n  - %s",
 				s.Name.String(), strings.Join(paramErrors, "\n  - "))
 		}
+		// The layout: exec refuses a page whose layout it cannot find, after
+		// the page's folder is written (ako/mxcli#3086).
+		if s.Layout != "" && !sc.layoutExists(ctx, s.Layout) {
+			return mdlerrors.NewValidationf(
+				"page '%s' references layout '%s', which was not found — its widgets would be dropped and mxbuild reports CE1613. Use an existing layout (list them with `show layouts`).",
+				s.Name.String(), s.Layout)
+		}
 		// Every widget-bearing field, not just the bare body — see pageWidgets.
 		pageWidgets := allPageWidgets(s)
 		// Validate widget references (DataSource, Action, Snippet). An EXCLUDED
@@ -1761,6 +1768,41 @@ func (sc *scriptContext) markIndirectDoc(kind, qn string) {
 	case "workflow":
 		sc.workflows[qn] = true
 	}
+}
+
+// layoutExists answers whether a page's `Layout:` resolves the way the page
+// builder resolves it (resolveLayout): a qualified name by module and name, a
+// bare name in any module — from the project, or from this script.
+func (sc *scriptContext) layoutExists(ctx *ExecContext, layout string) bool {
+	module, _, qualified := strings.Cut(layout, ".")
+	if sc.opaqueScript || (qualified && sc.opaqueModules[module]) {
+		return true
+	}
+	listed, err := projectLayouts(ctx)
+	if err != nil || len(listed) == 0 {
+		return true // no listing to judge against: a project without one layout holds no page either
+	}
+	h, err := getHierarchy(ctx)
+	if err != nil {
+		return true
+	}
+	known := make(map[string]bool, len(listed))
+	for _, l := range listed {
+		if l != nil {
+			known[h.GetQualifiedName(l.ContainerID, l.Name)] = true
+		}
+	}
+	if qualified {
+		return sc.layouts[layout] || known[layout]
+	}
+	for _, names := range []map[string]bool{sc.layouts, known} {
+		for qn := range names {
+			if strings.HasSuffix(qn, "."+layout) {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // validateFlowBodyReferences validates references in any flow body (microflow or nanoflow).

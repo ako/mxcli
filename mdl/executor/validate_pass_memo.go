@@ -31,6 +31,7 @@ type checkPassMemo struct {
 	microflows   *listed[*microflows.Microflow]
 	nanoflows    *listed[*microflows.Nanoflow]
 	pages        *listed[*pages.Page]
+	layouts      *listed[*pages.Layout]
 	// templates is the widget template property metadata, loaded once per
 	// widget for the pass rather than once per statement.
 	templates func(string) map[string]pages.PropertyTypeIDEntry
@@ -80,6 +81,13 @@ func projectNanoflows(ctx *ExecContext) ([]*microflows.Nanoflow, error) {
 		return ctx.Backend.ListNanoflows()
 	}
 	return memoListing(ctx.checkMemo, &ctx.checkMemo.nanoflows, ctx.Backend.ListNanoflows)
+}
+
+func projectLayouts(ctx *ExecContext) ([]*pages.Layout, error) {
+	if ctx.checkMemo == nil {
+		return ctx.Backend.ListLayouts()
+	}
+	return memoListing(ctx.checkMemo, &ctx.checkMemo.layouts, ctx.Backend.ListLayouts)
 }
 
 func projectPages(ctx *ExecContext) ([]*pages.Page, error) {
