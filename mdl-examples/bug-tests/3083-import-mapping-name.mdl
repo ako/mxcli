@@ -1,0 +1,22 @@
+-- ako/mxcli#3083 (mendixlabs/mxcli#2145): an `import from mapping` naming a
+-- mapping the project does not have passed check -p ("All references valid")
+-- while exec refused it ("import mapping not found").
+--
+-- Run: mxcli check 3083-import-mapping-name.mdl -p <app>.mpr --references -> passes
+--      uncomment the refused line: check reports "import mapping not found"
+mdl 1;
+
+create module BugTest3083;
+
+create json structure BugTest3083.JSON_Country sample '{"code": "NL", "name": "Netherlands"}';
+create persistent entity BugTest3083.Country (Code: String(10), Name: String(100));
+
+create import mapping BugTest3083.IMM_Country with json structure BugTest3083.JSON_Country
+{ create BugTest3083.Country { Code = code, Name = name } };
+
+create microflow BugTest3083.ImportCountry ($Json: String) returns Boolean
+begin
+  -- Refused (--references): $Bad = import from mapping BugTest3083.IMM_Countryy ($Json);
+  $C = import from mapping BugTest3083.IMM_Country ($Json);
+  return $C != empty;
+end;

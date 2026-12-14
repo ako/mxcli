@@ -75,6 +75,9 @@ type scriptContext struct {
 	// script creates was "not found" for every `in queue` call to it
 	// (mendixlabs/mxcli#1211).
 	queues map[string]bool
+	// importMappings are the import mappings the script creates (Module.Name),
+	// for the `import from mapping` name check (ako/mxcli#3083).
+	importMappings map[string]bool
 
 	// Image collections created (Module.Collection) and the images they declare
 	// (Module.Collection.Image), both spelled as declared, like
@@ -235,6 +238,7 @@ func newScriptContext() *scriptContext {
 		javaActionMustPass:       make(map[string]codeActionMustPass),
 		javaScriptActionMustPass: make(map[string]codeActionMustPass),
 		customDocuments:          make(map[string]bool),
+		importMappings:           make(map[string]bool),
 		entityDecls:              make(map[string]*ast.CreateEntityStmt),
 		viewEntityDecls:          make(map[string]*ast.CreateViewEntityStmt),
 		alteredEntities:          make(map[string]bool),
@@ -506,6 +510,8 @@ func (sc *scriptContext) collectSingle(stmt ast.Statement) {
 		if s.Name.Module != "" {
 			sc.queues[strings.ToLower(s.Name.String())] = true
 		}
+	case *ast.CreateImportMappingStmt:
+		sc.importMappings[s.Name.String()] = true
 	case *ast.CreateJavaScriptActionStmt:
 		if s.Name.Module != "" {
 			sc.javaScriptActions[s.Name.String()] = codeActionParamNames(s.Parameters)
@@ -1955,6 +1961,19 @@ func validateFlowBodyReferences(ctx *ExecContext, body []ast.MicroflowStatement,
 		}
 	}
 
+	// An import mapping exec cannot find is refused there, before anything is
+	// written (the activity's result entity comes from it, #1418); check -p
+	// said "All references valid" (ako/mxcli#3083). One the script creates is
+	// MDL-ORDER01's to judge for order.
+	for _, qn := range refs.importMappings {
+		if sc.importMappings[qn.String()] || sc.opaqueScript || sc.opaqueModules[qn.Module] {
+			continue
+		}
+		if im, err := ctx.Backend.GetImportMappingByQualifiedName(qn.Module, qn.Name); err != nil || im == nil {
+			errors = append(errors, fmt.Sprintf("import mapping not found: %s (referenced by import from mapping)", qn.String()))
+		}
+	}
+
 	if len(refs.entities) > 0 {
 		known := buildEntityQualifiedNames(ctx)
 		for _, ref := range refs.entities {
@@ -2191,9 +2210,12 @@ type flowRefCollector struct {
 	// mlMappings are the ML model mapping documents `call ml model` names
 	// (ako/mxcli#2623); one that does not exist is mxbuild's CE1613.
 	mlMappings []string
-	entities   []entityRef
-	retrieves  []retrieveConstraintRef
-	queues     []string
+	// importMappings are the mappings `import from mapping` names
+	// (ako/mxcli#3083); exec refuses one the project does not have.
+	importMappings []ast.QualifiedName
+	entities       []entityRef
+	retrieves      []retrieveConstraintRef
+	queues         []string
 }
 
 // flowCallRef is a `call microflow` / `call nanoflow` and the parameter names
@@ -2363,7 +2385,8 @@ func (c *flowRefCollector) addQueue(q *ast.QualifiedName) {
 func (c *flowRefCollector) empty() bool {
 	return len(c.pages) == 0 && len(c.microflows) == 0 && len(c.nanoflows) == 0 &&
 		len(c.javaActions) == 0 && len(c.javaScriptActions) == 0 && len(c.entities) == 0 &&
-		len(c.retrieves) == 0 && len(c.queues) == 0 && len(c.mlMappings) == 0
+		len(c.retrieves) == 0 && len(c.queues) == 0 && len(c.mlMappings) == 0 &&
+		len(c.importMappings) == 0
 }
 
 func (c *flowRefCollector) collectFromStatements(stmts []ast.MicroflowStatement) {
@@ -2412,6 +2435,10 @@ func (c *flowRefCollector) collectFromStatements(stmts []ast.MicroflowStatement)
 		case *ast.CallMLModelStmt:
 			if s.Mapping.Module != "" {
 				c.mlMappings = append(c.mlMappings, s.Mapping.String())
+			}
+		case *ast.ImportFromMappingStmt:
+			if s.Mapping.Module != "" {
+				c.importMappings = append(c.importMappings, s.Mapping)
 			}
 		case *ast.CallWebServiceStmt:
 			// Web service and mapping references can be raw IDs; reference validation
