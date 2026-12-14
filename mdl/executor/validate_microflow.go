@@ -644,6 +644,25 @@ func (v *microflowValidator) checkStmtExprFunctions(s ast.MicroflowStatement) {
 		for i, arg := range stmt.TemplateArgs {
 			v.checkExprFunctions(fmt.Sprintf("validation feedback template {%d}", i+1), arg)
 		}
+	case *ast.ListOperationStmt:
+		// ako/mxcli#3080: a find or filter's condition is an expression too —
+		// `filter $L where $currentObject/Name = $NoSuchVar` built CE0109 with a
+		// clean check. A path base out of scope is MDL-LISTOP01's to report, in
+		// its own words, so it is not reported twice.
+		if stmt.Operation == ast.ListOpFind || stmt.Operation == ast.ListOpFilter {
+			for _, name := range predicatePathVariables(stmt.Condition) {
+				if v.undefinedReported != nil && !v.definedVars[strings.ToLower(name)] {
+					v.undefinedReported[strings.ToLower(name)] = true
+				}
+			}
+			v.checkExprFunctions(fmt.Sprintf("%s $%s condition", strings.ToLower(stmt.Operation.String()), stmt.InputVariable), stmt.Condition)
+		}
+	case *ast.AggregateListStmt:
+		if stmt.IsExpression {
+			verb := strings.ToLower(stmt.Operation.String())
+			v.checkExprFunctions(fmt.Sprintf("%s $%s expression", verb, stmt.InputVariable), stmt.Expression)
+			v.checkExprFunctions(fmt.Sprintf("%s $%s initial value", verb, stmt.InputVariable), stmt.InitialValue)
+		}
 	case *ast.CallMicroflowStmt:
 		// ako/mxcli#3091: an argument was typed (E009) but its names were
 		// never resolved, so `Days = $NoSuchVar` or `noSuchFunction($s)`

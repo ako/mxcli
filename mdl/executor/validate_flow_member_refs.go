@@ -127,8 +127,9 @@ func (r *flowMemberRefs) statementMembers(flowQN string, st ast.MicroflowStateme
 		}
 	}
 	seen := map[string]bool{}
+	pathVars := listItemScope(st, vars)
 	for _, p := range statementAttributePaths(st) {
-		if msg := r.expressionPath(p, vars); !seen[msg] {
+		if msg := r.expressionPath(p, pathVars); !seen[msg] {
 			seen[msg] = true
 			report(msg)
 		}
@@ -154,6 +155,9 @@ func (r *flowMemberRefs) statementMembers(flowQN string, st ast.MicroflowStateme
 	case *ast.ListOperationStmt:
 		for _, m := range listOperationMembers(s) {
 			report(r.listMember(m.verb, s.InputVariable, vars[s.InputVariable], m.name))
+		}
+		for _, msg := range r.iteratorBareNames(s, vars[s.InputVariable]) {
+			report(msg)
 		}
 	case *ast.AggregateListStmt:
 		if s.IsExpression && s.Expression != nil {
@@ -282,6 +286,54 @@ func (r *flowMemberRefs) associationSetValue(entityQN string, ch ast.ChangeItem,
 }
 
 type listOpMember struct{ verb, name string }
+
+// iteratorBareNames refuses a bare name in a find or filter's `where`
+// expression that the list's entity does not have, in the words exec's builder
+// refuses it with (qualifyIteratorAttributes): the predicate is evaluated per
+// item, so a bare name is a member of the item or nothing (ako/mxcli#3080).
+// The walk visits the nodes the builder rewrites; a name whose answer is not
+// "missing" — an association, an unknown entity — is left to the builder.
+func (r *flowMemberRefs) iteratorBareNames(s *ast.ListOperationStmt, entityQN string) []string {
+	if !s.ByExpression || entityQN == "" || (s.Operation != ast.ListOpFind && s.Operation != ast.ListOpFilter) {
+		return nil
+	}
+	op := strings.ToLower(s.Operation.String())
+	var out []string
+	seen := map[string]bool{}
+	var walk func(ast.Expression)
+	walk = func(e ast.Expression) {
+		switch n := e.(type) {
+		case *ast.IdentifierExpr:
+			if seen[n.Name] || strings.Contains(n.Name, ".") || isMendixExpressionKeyword(n.Name) {
+				return
+			}
+			seen[n.Name] = true
+			if res, _ := r.member(entityQN, n.Name, true); res == memberMissing {
+				out = append(out, fmt.Sprintf("%s($%s, …): %q is not an attribute or association of %s — a %s predicate is evaluated once per item, so a bare name must be a member of the list's entity (mxbuild reports CE0117 otherwise)%s",
+					op, s.InputVariable, n.Name, entityQN, op, r.nearMembers(entityQN)))
+			}
+		case *ast.BinaryExpr:
+			walk(n.Left)
+			walk(n.Right)
+		case *ast.UnaryExpr:
+			walk(n.Operand)
+		case *ast.ParenExpr:
+			walk(n.Inner)
+		case *ast.FunctionCallExpr:
+			for _, a := range n.Arguments {
+				walk(a)
+			}
+		case *ast.IfThenElseExpr:
+			walk(n.Condition)
+			walk(n.ThenExpr)
+			walk(n.ElseExpr)
+		case *ast.SourceExpr:
+			walk(n.Expression)
+		}
+	}
+	walk(s.Condition)
+	return out
+}
 
 // listOperationMembers are the members a find, filter or sort names: the left
 // of a by-member find / filter (the by-expression form is an expression), and
@@ -537,6 +589,34 @@ func (r *flowMemberRefs) nearMembers(entityQN string) string {
 // flowMemberRefs.member — the verdict exec's builder asks for a list member —
 // and the path is followed across association hops as far as it resolves;
 // anything not established is silence.
+// listItemScope binds $currentObject, the item under test, to the list's
+// entity for the statements whose expressions are evaluated per item: a find
+// or filter's condition and an aggregate's expression (ako/mxcli#3080). Without
+// it `filter $L where $currentObject/Namezz = 'x'` and `sum $L of
+// $currentObject/Qtyz` went unjudged — check clean, and mxbuild's CE0117 at
+// build time. Any other statement keeps the flow's own variables.
+func listItemScope(st ast.MicroflowStatement, vars map[string]string) map[string]string {
+	var list string
+	switch s := st.(type) {
+	case *ast.ListOperationStmt:
+		list = s.InputVariable
+	case *ast.AggregateListStmt:
+		list = s.InputVariable
+	default:
+		return vars
+	}
+	entityQN := vars[list]
+	if entityQN == "" {
+		return vars
+	}
+	scoped := make(map[string]string, len(vars)+1)
+	for k, v := range vars {
+		scoped[k] = v
+	}
+	scoped["currentObject"] = entityQN
+	return scoped
+}
+
 func (r *flowMemberRefs) expressionPath(p *ast.AttributePathExpr, vars map[string]string) string {
 	cur := vars[strings.TrimPrefix(p.Variable, "$")]
 	steps := expressionPathSteps(p)

@@ -1,0 +1,25 @@
+-- ako/mxcli#3080 (mendixlabs/mxcli#2142): a find/filter `where` expression and
+-- an aggregate's expression were not resolved by check -p --references, so a
+-- misspelt $currentObject attribute (CE0117) or an undefined variable (CE0109)
+-- passed check and failed the build.
+--
+-- Run: mxcli check 3080-list-operation-expressions.mdl   -> passes
+--      uncomment a refused line: check reports it (MDL098 without -p; the
+--      attribute misspellings with -p <app> --references)
+mdl 1;
+
+create module BugTest3080;
+
+create persistent entity BugTest3080.Ord (Number: String(20), Total: Decimal, Paid: Boolean);
+
+create microflow BugTest3080.Totals ($Orders: List of BugTest3080.Ord) returns Boolean
+begin
+  -- Refused (--references): $F1 = filter $Orders where $currentObject/Numbr = 'x';
+  -- Refused (--references): $F2 = filter $Orders where Numbr = 'x';
+  -- Refused (--references): $S1 = sum $Orders of $currentObject/Totl;
+  -- Refused (MDL098): $F3 = find $Orders where $currentObject/Number = $NoSuchVar;
+  $Open = filter $Orders where not($currentObject/Paid);
+  $Sum = sum $Open of $currentObject/Total;
+  $Numbers = reduce $Open from '' as String using $currentResult + $currentObject/Number;
+  return $Sum > 0;
+end;

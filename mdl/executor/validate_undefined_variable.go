@@ -31,6 +31,9 @@ var implicitVariables = map[string]bool{
 	"currentuser": true, "currentsession": true,
 	"latesterror": true, "latesthttpresponse": true, "latestsoapfault": true,
 	"currentindex": true, "currentobject": true,
+	// $currentResult is a reduce expression's running value; like
+	// $currentObject it is treated as defined everywhere (ako/mxcli#3080).
+	"currentresult": true,
 }
 
 // microflowOnlyVariables are implicit in a microflow and undefined in a nanoflow.
