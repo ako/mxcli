@@ -1,0 +1,16 @@
+-- ako/mxcli#3078 (mendixlabs/mxcli#2140): `Visible: roles (NoSuchRoleAtAll)` — a
+-- module role without its module — passed check -p and exec stored it as
+-- written. A stored bare name, even of a real role, makes the project
+-- unloadable ("The text 'User' is not a valid ModuleRoleIdentifier", 11.12.8).
+--
+-- Run: mxcli check 3078-visible-roles-bare.mdl -p <app>.mpr --references -> passes
+--      uncomment the refused widget: check reports "a module role is named with its module"
+mdl 1;
+
+create module BugTest3078;
+create module role BugTest3078.Editor;
+
+create page BugTest3078.Home ( Title: 'Home', Layout: Atlas_Core.Atlas_Default ) {
+  -- Refused (--references): container cBad (Visible: roles (Editor)) { dynamictext tBad (Content: 'x') }
+  container c1 (Visible: roles (BugTest3078.Editor)) { dynamictext t1 (Content: 'x') }
+};

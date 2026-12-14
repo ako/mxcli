@@ -211,6 +211,9 @@ func applyVisibleRoles(widget pages.Widget, w *ast.WidgetV3) error {
 	if err := refuseRolesInExpressions(w); err != nil {
 		return err
 	}
+	if err := refuseBareVisibleRoles(w); err != nil {
+		return err
+	}
 	if len(widgetVisibleRoles(w)) == 0 {
 		return nil
 	}
@@ -244,6 +247,29 @@ func withVisibleRoles(cvs *pages.ConditionalVisibilitySettings, w *ast.WidgetV3)
 	}
 	cvs.ModuleRoles = roles
 	return cvs
+}
+
+// refuseBareVisibleRoles refuses a `Visible: roles (…)` entry without its
+// module. The names are stored as written, and Studio Pro reads the property
+// as qualified ModuleRoleIdentifiers: measured on 11.12.8, `roles (User)` —
+// a real role of the page's module, written bare — and `roles (NoSuchRole)`
+// both make the project unloadable, mx check stopping with StorageLoadException
+// "The text 'User' is not a valid ModuleRoleIdentifier" (ako/mxcli#3078).
+func refuseBareVisibleRoles(w *ast.WidgetV3) error {
+	for _, r := range widgetVisibleRoles(w) {
+		if !strings.Contains(r, ".") {
+			return mdlerrors.NewValidation(bareVisibleRoleMessage(r))
+		}
+	}
+	return nil
+}
+
+// bareVisibleRoleMessage is the refusal of a module role named without its
+// module, shared by exec and check.
+func bareVisibleRoleMessage(role string) string {
+	return fmt.Sprintf("Visible: roles (%s): a module role is named with its module, `Module.%s` — "+
+		"stored bare, Studio Pro cannot load the project (\"The text '%s' is not a valid ModuleRoleIdentifier\")",
+		role, role, role)
 }
 
 // widgetVisibleRoles is the statement's `Visible: roles (…)` list, if any.

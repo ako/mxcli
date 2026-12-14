@@ -585,6 +585,9 @@ func (pb *pageBuilder) childVisibility(w *ast.WidgetV3) (*pages.ConditionalVisib
 	if err := refuseRolesInVisibility(w); err != nil {
 		return nil, err
 	}
+	if err := refuseBareVisibleRoles(w); err != nil {
+		return nil, err
+	}
 	if vw, ok := w.Properties["VisibleWhen"].(*ast.VisibleWhenV3); ok && vw != nil {
 		cvs, err := pb.visibleWhenSettings(w, vw)
 		if err != nil {

@@ -1591,6 +1591,9 @@ func (pb *pageBuilder) buildNavigationListItemV3(w *ast.WidgetV3) (*pages.Naviga
 		}
 		item.ConditionalVisibility = cvs
 	}
+	if err := refuseBareVisibleRoles(w); err != nil {
+		return nil, err
+	}
 	item.ConditionalVisibility = withVisibleRoles(item.ConditionalVisibility, w)
 
 	// Set caption from Caption property

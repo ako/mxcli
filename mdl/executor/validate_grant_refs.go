@@ -301,6 +301,10 @@ func (g *grantResolver) check(stmt ast.Statement) []string {
 					if msg := g.moduleRoleProblem(qn); msg != "" {
 						add(where + ": Visible: roles: " + msg)
 					}
+				} else if !strings.Contains(r, ".") {
+					// Exec refuses it: stored bare, the project does not load
+					// (ako/mxcli#3078).
+					add(where + ": " + bareVisibleRoleMessage(r))
 				}
 			}
 		})
