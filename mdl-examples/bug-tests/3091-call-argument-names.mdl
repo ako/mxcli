@@ -1,0 +1,22 @@
+-- ako/mxcli#3091 (mendixlabs/mxcli#2153): a call microflow argument was
+-- typed but its names were not resolved, so an undefined variable (MDL098) or
+-- an unknown function (MDL044) in it passed check.
+--
+-- Run: mxcli check 3091-call-argument-names.mdl   -> passes
+--      uncomment a refused line: check reports MDL098 / MDL044
+mdl 1;
+
+create module BugTest3091;
+
+create microflow BugTest3091.Target ($Days: Integer) returns Boolean
+begin
+  return $Days > 0;
+end;
+
+create microflow BugTest3091.Caller ($Str: String) returns Boolean
+begin
+  -- Refused (MDL098): $R1 = call microflow BugTest3091.Target (Days = $NoSuchVar);
+  -- Refused (MDL044): $R2 = call microflow BugTest3091.Target (Days = noSuchFunction($Str));
+  $R = call microflow BugTest3091.Target (Days = length($Str));
+  return $R;
+end;

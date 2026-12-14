@@ -644,6 +644,17 @@ func (v *microflowValidator) checkStmtExprFunctions(s ast.MicroflowStatement) {
 		for i, arg := range stmt.TemplateArgs {
 			v.checkExprFunctions(fmt.Sprintf("validation feedback template {%d}", i+1), arg)
 		}
+	case *ast.CallMicroflowStmt:
+		// ako/mxcli#3091: an argument was typed (E009) but its names were
+		// never resolved, so `Days = $NoSuchVar` or `noSuchFunction($s)`
+		// passed check while the same slip in a declare was MDL098 / MDL044.
+		for _, a := range stmt.Arguments {
+			v.checkExprFunctions(fmt.Sprintf("call microflow %s argument '%s'", stmt.MicroflowName.String(), a.Name), a.Value)
+		}
+	case *ast.CallNanoflowStmt:
+		for _, a := range stmt.Arguments {
+			v.checkExprFunctions(fmt.Sprintf("call nanoflow %s argument '%s'", stmt.NanoflowName.String(), a.Name), a.Value)
+		}
 	case *ast.RestCallStmt:
 		// ako/mxcli#2408: an unknown function in a REST call's URL, header,
 		// body or timeout passed check and exec and failed the build with
