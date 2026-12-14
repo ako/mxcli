@@ -634,10 +634,10 @@ func buildImportMappingElementModel(moduleName string, def *ast.ImportMappingEle
 	if jsElem == nil && !isRoot && idx.resolvable() {
 		known := idx.memberNames(parentPath)
 		if len(known) == 0 {
-			return nil, fmt.Errorf("%q is not a member of the JSON structure at %s, which has no members there",
+			return nil, schemaMemberErrorf("%q is not a member of the JSON structure at %s, which has no members there",
 				def.JsonName, parentPath)
 		}
-		return nil, fmt.Errorf("%q is not a member of the JSON structure at %s; available: %s",
+		return nil, schemaMemberErrorf("%q is not a member of the JSON structure at %s; available: %s",
 			def.JsonName, parentPath, strings.Join(known, ", "))
 	}
 	if jsElem != nil {
@@ -883,6 +883,19 @@ func buildImportMappingElementModel(moduleName string, def *ast.ImportMappingEle
 }
 
 // buildJsonElementPathMap recursively builds a map from JSON path → JsonElement.
+// schemaMemberError is a mapping name the schema source does not have: a JSON
+// member, or a step of a `root` path. Typed so check -p can predict exactly
+// these refusals from a dry build (ako/mxcli#3084, #3085) without also
+// reporting what a dry build cannot judge — a converter or handler microflow
+// the script creates further up.
+type schemaMemberError struct{ msg string }
+
+func (e *schemaMemberError) Error() string { return e.msg }
+
+func schemaMemberErrorf(format string, args ...any) error {
+	return &schemaMemberError{msg: fmt.Sprintf(format, args...)}
+}
+
 func buildJsonElementPathMap(elems []*types.JsonElement, m map[string]*types.JsonElement) {
 	for _, e := range elems {
 		if e == nil {

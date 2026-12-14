@@ -78,6 +78,10 @@ type scriptContext struct {
 	// importMappings are the import mappings the script creates (Module.Name),
 	// for the `import from mapping` name check (ako/mxcli#3083).
 	importMappings map[string]bool
+	// jsonStructures are the JSON structures the script creates (Module.Name):
+	// a mapping against one is dry-built from the statement, not the project
+	// (ako/mxcli#3084).
+	jsonStructures map[string]*ast.CreateJsonStructureStmt
 
 	// Image collections created (Module.Collection) and the images they declare
 	// (Module.Collection.Image), both spelled as declared, like
@@ -239,6 +243,7 @@ func newScriptContext() *scriptContext {
 		javaScriptActionMustPass: make(map[string]codeActionMustPass),
 		customDocuments:          make(map[string]bool),
 		importMappings:           make(map[string]bool),
+		jsonStructures:           make(map[string]*ast.CreateJsonStructureStmt),
 		entityDecls:              make(map[string]*ast.CreateEntityStmt),
 		viewEntityDecls:          make(map[string]*ast.CreateViewEntityStmt),
 		alteredEntities:          make(map[string]bool),
@@ -512,6 +517,8 @@ func (sc *scriptContext) collectSingle(stmt ast.Statement) {
 		}
 	case *ast.CreateImportMappingStmt:
 		sc.importMappings[s.Name.String()] = true
+	case *ast.CreateJsonStructureStmt:
+		sc.jsonStructures[s.Name.String()] = s
 	case *ast.CreateJavaScriptActionStmt:
 		if s.Name.Module != "" {
 			sc.javaScriptActions[s.Name.String()] = codeActionParamNames(s.Parameters)
@@ -1206,6 +1213,10 @@ func validateWithContext(ctx *ExecContext, stmt ast.Statement, sc *scriptContext
 				return mdlerrors.NewValidationf("page '%s' has attribute binding errors:\n  - %s",
 					s.Name.String(), strings.Join(colErrors, "\n  - "))
 			}
+		}
+	case *ast.CreateImportMappingStmt:
+		if errs := importMappingSchemaErrors(ctx, sc, s); len(errs) > 0 {
+			return mdlerrors.NewValidationf("import mapping %s: %s", s.Name.String(), strings.Join(errs, "; "))
 		}
 	case *ast.CreateLayoutStmt:
 		// A layout's widgets name things too — a menu widget's menu document

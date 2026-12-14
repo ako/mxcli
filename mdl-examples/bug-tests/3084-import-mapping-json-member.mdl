@@ -1,0 +1,17 @@
+-- ako/mxcli#3084 (mendixlabs/mxcli#2146): a JSON member name inside an import
+-- mapping that the JSON structure does not have passed check -p ("All
+-- references valid"), while exec refused it ('"namex" is not a member of the
+-- JSON structure').
+--
+-- Run: mxcli check 3084-import-mapping-json-member.mdl -p <app>.mpr --references -> passes
+--      uncomment the refused mapping: check reports "is not a member of the JSON structure"
+mdl 1;
+
+create module BugTest3084;
+
+create json structure BugTest3084.JSON_Country sample '{"code": "NL", "name": "Netherlands"}';
+create persistent entity BugTest3084.Country (Code: String(10), Name: String(100));
+
+-- Refused (--references): create import mapping BugTest3084.IMM_Bad with json structure BugTest3084.JSON_Country { create BugTest3084.Country { Code = code, Name = namex } };
+create import mapping BugTest3084.IMM_Country with json structure BugTest3084.JSON_Country
+{ create BugTest3084.Country { Code = code, Name = name } };
