@@ -10,8 +10,8 @@ import (
 )
 
 // importMappingSchemaErrors predicts exec's refusal of an import mapping that
-// names what its JSON structure does not have: a member inside the mapping
-// (ako/mxcli#3084). check -p validated the attribute side of each line and not
+// names what its JSON structure does not have: a step of its `root` path
+// (ako/mxcli#3085) or a member inside the mapping (ako/mxcli#3084). check -p validated the attribute side of each line and not
 // the JSON side, so "All references valid" was followed by exec's refusal.
 //
 // It dry-builds the element tree exactly as exec does (the builder only reads)
@@ -41,7 +41,13 @@ func importMappingSchemaErrors(ctx *ExecContext, sc *scriptContext, s *ast.Creat
 	var err error
 	rootPath := ""
 	if s.SchemaRoot != "" {
+		// The `root a/b` path, resolved as exec resolves it (ako/mxcli#3085:
+		// `root contentz` passed check and exec refused it).
 		je, err := resolveSchemaRoot(idx, s.SchemaRoot)
+		var member *schemaMemberError
+		if errors.As(err, &member) {
+			return []string{member.Error()}
+		}
 		if err != nil {
 			return nil
 		}

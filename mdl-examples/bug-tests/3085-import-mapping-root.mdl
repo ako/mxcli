@@ -1,0 +1,16 @@
+-- ako/mxcli#3085 (mendixlabs/mxcli#2147): an import mapping's `root` path that the
+-- JSON structure does not have (`root contentz`) passed check -p, while exec
+-- refused it ('"contentz" is not a member of the schema at (Object)').
+--
+-- Run: mxcli check 3085-import-mapping-root.mdl -p <app>.mpr --references -> passes
+--      uncomment the refused mapping: check reports "is not a member of the schema"
+mdl 1;
+
+create module BugTest3085;
+
+create json structure BugTest3085.JSON_List sample '{"content": [{"resourceId": "r1", "name": "n1"}]}';
+create persistent entity BugTest3085.Item (ResourceId: String(50), Name: String(100));
+
+-- Refused (--references): create import mapping BugTest3085.IMM_Bad with json structure BugTest3085.JSON_List root contentz { create BugTest3085.Item { ResourceId = resourceId, Name = name } };
+create import mapping BugTest3085.IMM_Items with json structure BugTest3085.JSON_List root content
+{ create BugTest3085.Item { ResourceId = resourceId, Name = name } };
