@@ -714,7 +714,10 @@ func (g *grantResolver) memberProblem(qn ast.QualifiedName, rights []ast.EntityA
 		return err.Error()
 	}
 	if g.whole.entities[name] || g.whole.alteredEntities[name] {
-		return g.laterAssociationProblem(qn, readMembers, writeMembers)
+		if later := g.laterAssociationProblem(qn, readMembers, writeMembers); later != "" {
+			return later
+		}
+		return g.declaredMemberProblem(qn, readMembers, writeMembers)
 	}
 	members, ok := grantableMemberNames(g.ctx, qn)
 	if !ok {
@@ -740,6 +743,52 @@ func (g *grantResolver) memberProblem(qn ast.QualifiedName, rights []ast.EntityA
 			return later
 		}
 		return fmt.Sprintf("%s; and it has no member(s) %s at all", later, strings.Join(rest, ", "))
+	}
+	return fmt.Sprintf("entity %s has no member(s) %s; grant only names members of the entity or of an entity it inherits from%s",
+		name, strings.Join(unknown, ", "), withQualifiedMemberHint(unknown))
+}
+
+// declaredMemberProblem judges a grant's member list on an entity the script
+// declares above it (ako/mxcli#3087): `grant read *, write ("Keyx") on entity
+// M.Thing` passed check -p when M.Thing was created in the same script, and
+// exec refused it partway, after the module, role and entity were written.
+// The members are the declaration's attributes, whatever the project stored
+// for the entity, and every association the script creates (which ones the
+// entity owns is laterAssociationProblem's and exec's question). An entity
+// the script alters, or one that extends another, is not judged: its member
+// list is not the declaration's alone.
+func (g *grantResolver) declaredMemberProblem(qn ast.QualifiedName, readMembers, writeMembers []string) string {
+	name := qn.String()
+	decl := g.sc.entityDecls[name]
+	if decl == nil || decl.Generalization != nil || g.whole.alteredEntities[name] {
+		return ""
+	}
+	members, _ := grantableMemberNames(g.ctx, qn)
+	if members == nil {
+		members = map[string]bool{}
+	}
+	for _, a := range decl.Attributes {
+		// An audit pseudo-type is stored as the entity's flag, not as an
+		// attribute, and a grant names it by Mendix's name (storedAuditMembers).
+		switch a.Type.Kind {
+		default:
+			members[a.Name] = true
+		case ast.TypeAutoCreatedDate:
+			members["createdDate"] = true
+		case ast.TypeAutoChangedDate:
+			members["changedDate"] = true
+		case ast.TypeAutoOwner:
+			members["owner"] = true
+		case ast.TypeAutoChangedBy:
+			members["changedBy"] = true
+		}
+	}
+	for assoc := range g.whole.associations {
+		members[assoc] = true
+	}
+	unknown := unmatchedGrantMembers(readMembers, writeMembers, members)
+	if len(unknown) == 0 {
+		return ""
 	}
 	return fmt.Sprintf("entity %s has no member(s) %s; grant only names members of the entity or of an entity it inherits from%s",
 		name, strings.Join(unknown, ", "), withQualifiedMemberHint(unknown))

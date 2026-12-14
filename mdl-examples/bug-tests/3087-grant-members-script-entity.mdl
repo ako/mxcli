@@ -1,0 +1,15 @@
+-- ako/mxcli#3087 (mendixlabs/mxcli#2149): a grant's member list on an entity
+-- created in the same script was not resolved: `write ("Keyx")` passed check -p
+-- and exec refused it at the grant, after the module, role and entity were
+-- written.
+--
+-- Run: mxcli check 3087-grant-members-script-entity.mdl -p <app>.mpr --references -> passes
+--      uncomment the refused grant: check reports "has no member(s) Keyx"
+mdl 1;
+
+create module BugTest3087;
+create module role BugTest3087.Admin;
+create persistent entity BugTest3087.Thing (Key: String(200), Note: String(200));
+
+-- Refused (--references): grant read *, write ("Keyx") on entity BugTest3087.Thing to BugTest3087.Admin;
+grant read *, write ("Key") on entity BugTest3087.Thing to BugTest3087.Admin;
