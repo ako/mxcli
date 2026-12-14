@@ -327,7 +327,10 @@ func checkFlowMembers(ctx *ExecContext, sc *scriptContext, authored map[string]b
 func walkTypedFlow(ctx *ExecContext, sc *scriptContext, params []ast.MicroflowParam, body []ast.MicroflowStatement,
 	visit func(st ast.MicroflowStatement, vars map[string]string)) {
 
-	vars := map[string]string{}
+	// $currentUser is always a System.User (ako/mxcli#3079: a retrieve over
+	// $currentUser/System.UserRolez went unjudged). A parameter of that name
+	// would shadow it, and is recorded below.
+	vars := map[string]string{"currentUser": "System.User"}
 	for _, p := range params {
 		if p.Name == "" {
 			continue

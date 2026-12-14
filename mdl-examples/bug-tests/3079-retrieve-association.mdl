@@ -1,0 +1,19 @@
+-- ako/mxcli#3079 (mendixlabs/mxcli#2141): `retrieve $x from $obj/Module.Assoc`
+-- with a misspelt association passed check -p ("All references valid"); exec
+-- wrote it and mxbuild reported CE1613 "The selected association … no longer
+-- exists.", on a parameter and on $currentUser alike.
+--
+-- Run: mxcli check 3079-retrieve-association.mdl -p <app>.mpr --references -> passes
+--      uncomment a refused line: check reports "there is no association"
+mdl 1;
+
+create module BugTest3079;
+
+create microflow BugTest3079.RoleCount ($U: System.User) returns Boolean
+begin
+  -- Refused (--references): retrieve $Bad from $U/System.UserRolez;
+  -- Refused (--references): retrieve $Bad2 from $currentUser/System.UserRolez;
+  retrieve $Roles from $U/System.UserRoles;
+  retrieve $Mine from $currentUser/System.UserRoles;
+  return $Roles != empty and $Mine != empty;
+end;

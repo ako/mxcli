@@ -210,7 +210,14 @@ func (r *flowMemberRefs) retrieveAssociationStart(s *ast.RetrieveStmt, vars map[
 		return ""
 	}
 	assoc := s.Source.String()
-	if _, res := r.associationHop(assoc, entity); res != assocNotAnEnd {
+	_, res := r.associationHop(assoc, entity)
+	if res == assocMissing {
+		// ako/mxcli#3079: a misspelt association passed as "All references
+		// valid"; mxbuild reports it CE1613.
+		return fmt.Sprintf("retrieve $%s from $%s/%s: there is no association %s — mxbuild reports CE1613 \"The selected association '%s' no longer exists.\"",
+			s.Variable, start, assoc, assoc, assoc)
+	}
+	if res != assocNotAnEnd {
 		return ""
 	}
 	return fmt.Sprintf("retrieve $%s from $%s/%s: $%s is a %s, which is not an end of %s, nor anything it extends — "+
