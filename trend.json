@@ -1,11 +1,137 @@
 {
- "runs": 36,
+ "runs": 37,
  "alerts": [
   {
-   "kind": "drift",
-   "session": "scale",
-   "step": "new-batch",
-   "detail": "median of the last 3 runs 896 ms, of the 7 before them 668 ms — × 1.34 (threshold × 1.30), each run corrected for its runner"
+   "kind": "counts-increased",
+   "session": "large",
+   "step": "bulk-alter",
+   "detail": "units read from a file or the unit store: 1412, the baseline 1408"
+  },
+  {
+   "kind": "counts-increased",
+   "session": "large",
+   "step": "catalog-after-edit",
+   "detail": "units read from a file or the unit store: 366, the baseline 365"
+  },
+  {
+   "kind": "counts-increased",
+   "session": "large",
+   "step": "domain",
+   "detail": "units read from a file or the unit store: 378, the baseline 374"
+  },
+  {
+   "kind": "counts-increased",
+   "session": "large",
+   "step": "microflows",
+   "detail": "units read from a file or the unit store: 14244, the baseline 14240"
+  },
+  {
+   "kind": "counts-increased",
+   "session": "large",
+   "step": "open",
+   "detail": "units read from a file or the unit store: 61, the baseline 60"
+  },
+  {
+   "kind": "counts-increased",
+   "session": "large",
+   "step": "pages",
+   "detail": "units read from a file or the unit store: 1321, the baseline 1317"
+  },
+  {
+   "kind": "counts-increased",
+   "session": "large",
+   "step": "query",
+   "detail": "units read from a file or the unit store: 1, the baseline 0"
+  },
+  {
+   "kind": "counts-increased",
+   "session": "large",
+   "step": "re-exec",
+   "detail": "units read from a file or the unit store: 1326, the baseline 1322"
+  },
+  {
+   "kind": "counts-increased",
+   "session": "large",
+   "step": "single-edit",
+   "detail": "units read from a file or the unit store: 1092, the baseline 1088"
+  },
+  {
+   "kind": "counts-increased",
+   "session": "runtime",
+   "step": "apply-entity",
+   "detail": "units read from a file or the unit store: 102, the baseline 97"
+  },
+  {
+   "kind": "counts-increased",
+   "session": "runtime",
+   "step": "boot",
+   "detail": "units read from a file or the unit store: 259, the baseline 254"
+  },
+  {
+   "kind": "counts-increased",
+   "session": "runtime",
+   "step": "hot-apply",
+   "detail": "units read from a file or the unit store: 284, the baseline 280"
+  },
+  {
+   "kind": "counts-increased",
+   "session": "runtime",
+   "step": "test-cold",
+   "detail": "units read from a file or the unit store: 986, the baseline 973"
+  },
+  {
+   "kind": "counts-increased",
+   "session": "small",
+   "step": "bulk-alter",
+   "detail": "units read from a file or the unit store: 380, the baseline 376"
+  },
+  {
+   "kind": "counts-increased",
+   "session": "small",
+   "step": "catalog-after-edit",
+   "detail": "units read from a file or the unit store: 102, the baseline 101"
+  },
+  {
+   "kind": "counts-increased",
+   "session": "small",
+   "step": "domain",
+   "detail": "units read from a file or the unit store: 78, the baseline 74"
+  },
+  {
+   "kind": "counts-increased",
+   "session": "small",
+   "step": "microflows",
+   "detail": "units read from a file or the unit store: 1152, the baseline 1148"
+  },
+  {
+   "kind": "counts-increased",
+   "session": "small",
+   "step": "open",
+   "detail": "units read from a file or the unit store: 25, the baseline 24"
+  },
+  {
+   "kind": "counts-increased",
+   "session": "small",
+   "step": "pages",
+   "detail": "units read from a file or the unit store: 301, the baseline 297"
+  },
+  {
+   "kind": "counts-increased",
+   "session": "small",
+   "step": "query",
+   "detail": "units read from a file or the unit store: 1, the baseline 0"
+  },
+  {
+   "kind": "counts-increased",
+   "session": "small",
+   "step": "re-exec",
+   "detail": "units read from a file or the unit store: 306, the baseline 302"
+  },
+  {
+   "kind": "counts-increased",
+   "session": "small",
+   "step": "single-edit",
+   "detail": "units read from a file or the unit store: 276, the baseline 272"
   }
  ],
  "series": [
@@ -227,6 +353,12 @@
      "commit": "6330d76",
      "wall_ms": 74728.78799999997,
      "ratio": 0.9794092670526329
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 82711.36399999997,
+     "ratio": 1.0398200772581996
     }
    ]
   },
@@ -448,6 +580,12 @@
      "commit": "6330d76",
      "wall_ms": 142.063,
      "ratio": 1.0822475504899018
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 147.131,
+     "ratio": 1.0760302775441546
     }
    ]
   },
@@ -669,6 +807,12 @@
      "commit": "6330d76",
      "wall_ms": 49.531,
      "ratio": 0.9919840478564307
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 54.631,
+     "ratio": 0.9825336359215433
     }
    ]
   },
@@ -890,6 +1034,12 @@
      "commit": "6330d76",
      "wall_ms": 460.538,
      "ratio": 1.0208588249898034
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 506.038,
+     "ratio": 1.0531453501017105
     }
    ]
   },
@@ -1111,6 +1261,12 @@
      "commit": "6330d76",
      "wall_ms": 417.116,
      "ratio": 0.9959279591733227
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 458.323,
+     "ratio": 1.0232666666666668
     }
    ]
   },
@@ -1332,6 +1488,12 @@
      "commit": "6330d76",
      "wall_ms": 1282.036,
      "ratio": 0.999251235200895
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 1440.929,
+     "ratio": 1.02968336745746
     }
    ]
   },
@@ -1553,6 +1715,12 @@
      "commit": "6330d76",
      "wall_ms": 113.912,
      "ratio": 1.0164139984848617
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 118.526,
+     "ratio": 1.0142824135481827
     }
    ]
   },
@@ -1774,6 +1942,12 @@
      "commit": "6330d76",
      "wall_ms": 183.3,
      "ratio": 0.9891656997980319
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 194.348,
+     "ratio": 1.0209514238907993
     }
    ]
   },
@@ -1995,6 +2169,12 @@
      "commit": "6330d76",
      "wall_ms": 890.624,
      "ratio": 1.0320413230977805
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 928.587,
+     "ratio": 1.028296219410682
     }
    ]
   },
@@ -2216,6 +2396,12 @@
      "commit": "6330d76",
      "wall_ms": 69.086,
      "ratio": 1.021022684734596
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 78.71,
+     "ratio": 1.0798907898527856
     }
    ]
   },
@@ -2437,6 +2623,12 @@
      "commit": "6330d76",
      "wall_ms": 226.098,
      "ratio": 1.0125386915691725
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 256.203,
+     "ratio": 0.9842065056366146
     }
    ]
   },
@@ -2658,6 +2850,12 @@
      "commit": "6330d76",
      "wall_ms": 233.707,
      "ratio": 0.966397952243155
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 260.9,
+     "ratio": 1.0117911144179477
     }
    ]
   },
@@ -2879,6 +3077,12 @@
      "commit": "6330d76",
      "wall_ms": 209.245,
      "ratio": 1.0772506304104816
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 209.837,
+     "ratio": 1.007181493731326
     }
    ]
   },
@@ -3100,6 +3304,12 @@
      "commit": "6330d76",
      "wall_ms": 1021.226,
      "ratio": 1.030164981703157
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 1095.128,
+     "ratio": 1.0071808166434788
     }
    ]
   },
@@ -3321,6 +3531,12 @@
      "commit": "6330d76",
      "wall_ms": 473.305,
      "ratio": 1.019244074135809
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 485.752,
+     "ratio": 0.9940914470534029
     }
    ]
   },
@@ -3542,6 +3758,12 @@
      "commit": "6330d76",
      "wall_ms": 439.76,
      "ratio": 0.9585944567361664
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 422.476,
+     "ratio": 1.027393586847778
     }
    ]
   },
@@ -3763,6 +3985,12 @@
      "commit": "6330d76",
      "wall_ms": 112364.51299999999,
      "ratio": 0.9878482576915131
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 108874.07700000002,
+     "ratio": 1.003169840862698
     }
    ]
   },
@@ -3984,6 +4212,12 @@
      "commit": "6330d76",
      "wall_ms": 225.121,
      "ratio": 1.088295401764979
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 225.403,
+     "ratio": 1.0600465586568533
     }
    ]
   },
@@ -4205,6 +4439,12 @@
      "commit": "6330d76",
      "wall_ms": 60.252,
      "ratio": 0.9635875752154821
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 60.082,
+     "ratio": 1.0184270053941187
     }
    ]
   },
@@ -4426,6 +4666,12 @@
      "commit": "6330d76",
      "wall_ms": 536.663,
      "ratio": 1.0079463654507888
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 549.534,
+     "ratio": 1.021180924448967
     }
    ]
   },
@@ -4647,6 +4893,12 @@
      "commit": "6330d76",
      "wall_ms": 1034.842,
      "ratio": 1.0179084518121673
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 1003.524,
+     "ratio": 0.9901354209586596
     }
    ]
   },
@@ -4868,6 +5120,12 @@
      "commit": "6330d76",
      "wall_ms": 1521.316,
      "ratio": 0.9971193758188805
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 1497.433,
+     "ratio": 1.0251188516118916
     }
    ]
   },
@@ -5089,6 +5347,12 @@
      "commit": "6330d76",
      "wall_ms": 125.719,
      "ratio": 0.9755792839073144
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 123.972,
+     "ratio": 0.9643708275974363
     }
    ]
   },
@@ -5310,6 +5574,12 @@
      "commit": "6330d76",
      "wall_ms": 271.57,
      "ratio": 0.9775046888770045
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 271.67,
+     "ratio": 1.0091394437452716
     }
    ]
   },
@@ -5531,6 +5801,12 @@
      "commit": "6330d76",
      "wall_ms": 2775.739,
      "ratio": 1.0395287610470076
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 2713.403,
+     "ratio": 1.0390117433504453
     }
    ]
   },
@@ -5752,6 +6028,12 @@
      "commit": "6330d76",
      "wall_ms": 73.192,
      "ratio": 1.0376486875935917
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 71.1,
+     "ratio": 1.025116064477061
     }
    ]
   },
@@ -5973,6 +6255,12 @@
      "commit": "6330d76",
      "wall_ms": 382.164,
      "ratio": 0.9967034228068894
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 365.63,
+     "ratio": 0.9963564802408079
     }
    ]
   },
@@ -6194,6 +6482,12 @@
      "commit": "6330d76",
      "wall_ms": 346.532,
      "ratio": 0.976886059964847
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 336.692,
+     "ratio": 1.0020320835916923
     }
    ]
   },
@@ -6415,6 +6709,12 @@
      "commit": "6330d76",
      "wall_ms": 335.047,
      "ratio": 1.10958881426433
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 315.171,
+     "ratio": 1.0498246245165932
     }
    ]
   },
@@ -6636,6 +6936,12 @@
      "commit": "6330d76",
      "wall_ms": 1188.644,
      "ratio": 0.9906100467181488
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 1151.642,
+     "ratio": 1.0091563777373027
     }
    ]
   },
@@ -6857,6 +7163,12 @@
      "commit": "6330d76",
      "wall_ms": 618.057,
      "ratio": 1.039531425550195
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 588.914,
+     "ratio": 1.0135211713985026
     }
    ]
   },
@@ -7078,6 +7390,12 @@
      "commit": "6330d76",
      "wall_ms": 759.151,
      "ratio": 1.019455780668571
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 758.424,
+     "ratio": 0.9928531475539942
     }
    ]
   },
@@ -7293,6 +7611,12 @@
      "commit": "6330d76",
      "wall_ms": 4852.621,
      "ratio": 1.0215188285276307
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 4854.211,
+     "ratio": 1.0240575556931033
     }
    ]
   },
@@ -7509,6 +7833,12 @@
      "commit": "6330d76",
      "wall_ms": 1186.046,
      "ratio": 1.0039071288687185
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 1203.48,
+     "ratio": 1.0194444814471924
     }
    ]
   },
@@ -7725,6 +8055,12 @@
      "commit": "6330d76",
      "wall_ms": 402.536,
      "ratio": 0.9777553231283429
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 408.255,
+     "ratio": 0.9609518167258267
     }
    ]
   },
@@ -7941,6 +8277,12 @@
      "commit": "6330d76",
      "wall_ms": 762.626,
      "ratio": 0.9982407686165686
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 772.079,
+     "ratio": 1.0088881973038824
     }
    ]
   },
@@ -8157,6 +8499,12 @@
      "commit": "6330d76",
      "wall_ms": 1196.962,
      "ratio": 1.0078627579099109
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 1256.749,
+     "ratio": 1.100405513592537
     }
    ]
   },
@@ -8373,6 +8721,12 @@
      "commit": "6330d76",
      "wall_ms": 480.929,
      "ratio": 1.0300669749470432
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 467.585,
+     "ratio": 1.006952716235651
     }
    ]
   },
@@ -8589,6 +8943,12 @@
      "commit": "6330d76",
      "wall_ms": 823.522,
      "ratio": 1.0884440123165928
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 746.063,
+     "ratio": 1.08489099543418
     }
    ]
   },
@@ -8810,6 +9170,12 @@
      "commit": "6330d76",
      "wall_ms": 1331668.4700000002,
      "ratio": 1.005334882985376
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 1364367.8089999997,
+     "ratio": 0.9853491290355012
     }
    ]
   },
@@ -9031,6 +9397,12 @@
      "commit": "6330d76",
      "wall_ms": 4573.487,
      "ratio": 1.01902542702378
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 4604.257,
+     "ratio": 0.9787484835453375
     }
    ]
   },
@@ -9252,6 +9624,12 @@
      "commit": "6330d76",
      "wall_ms": 43042.63,
      "ratio": 1.0098496082332624
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 42647.712,
+     "ratio": 1.015212013758527
     }
    ]
   },
@@ -9473,6 +9851,12 @@
      "commit": "6330d76",
      "wall_ms": 19573.671,
      "ratio": 1.0548862146542208
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 20326.197,
+     "ratio": 1.0382602286234426
     }
    ]
   },
@@ -9694,6 +10078,12 @@
      "commit": "6330d76",
      "wall_ms": 2455.905,
      "ratio": 0.9867178330343065
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 2469.472,
+     "ratio": 0.9909996388298087
     }
    ]
   },
@@ -9915,6 +10305,12 @@
      "commit": "6330d76",
      "wall_ms": 4270.388,
      "ratio": 1.0598708067862301
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 4305.33,
+     "ratio": 1.0034613850807799
     }
    ]
   },
@@ -10136,6 +10532,12 @@
      "commit": "6330d76",
      "wall_ms": 101.235,
      "ratio": 1.0636386559919309
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 100.616,
+     "ratio": 0.9653264975715057
     }
    ]
   },
@@ -10357,6 +10759,12 @@
      "commit": "6330d76",
      "wall_ms": 12950.137,
      "ratio": 0.9626407609940025
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 14212.924,
+     "ratio": 1.00045648314824
     }
    ]
   },
@@ -10578,6 +10986,12 @@
      "commit": "6330d76",
      "wall_ms": 630.251,
      "ratio": 0.9992609556192747
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 732.24,
+     "ratio": 0.8620568649324724
     }
    ]
   },
@@ -10799,6 +11213,12 @@
      "commit": "6330d76",
      "wall_ms": 17144.962,
      "ratio": 1.0251110001260988
+    },
+    {
+     "date": "2026-12-18T08:04:55Z",
+     "commit": "4d8f7f1",
+     "wall_ms": 16093.307,
+     "ratio": 0.9390131483504223
     }
    ]
   }
