@@ -208,16 +208,25 @@ func (bb *BuildingBlock) GetContainerID() model.ID {
 	return bb.ContainerID
 }
 
-// PageTemplate represents a page template.
+// PageTemplate represents a page template (Forms$PageTemplate): the starting
+// point Studio Pro offers for a new page — a layout call filled like a page's,
+// under a toolbox header (ako/mxcli#2579).
 type PageTemplate struct {
 	model.BaseElement
-	ContainerID      model.ID         `json:"containerId"`
-	Name             string           `json:"name"`
-	Documentation    string           `json:"documentation,omitempty"`
-	DisplayName      *model.Text      `json:"displayName,omitempty"`
-	LayoutID         model.ID         `json:"layoutId,omitempty"`
-	PageTemplateType PageTemplateType `json:"pageTemplateType"`
-	Widget           Widget           `json:"widget,omitempty"`
+	ContainerID            model.ID         `json:"containerId"`
+	Name                   string           `json:"name"`
+	Documentation          string           `json:"documentation,omitempty"`
+	Excluded               bool             `json:"excluded,omitempty"`
+	DisplayName            string           `json:"displayName,omitempty"`
+	TemplateCategory       string           `json:"templateCategory,omitempty"`
+	TemplateCategoryWeight int              `json:"templateCategoryWeight,omitempty"`
+	TemplateType           PageTemplateType `json:"templateType"`
+	// LayoutName is the qualified name of the layout the template calls.
+	LayoutName       string                `json:"layoutName,omitempty"`
+	LayoutCall       *LayoutCall           `json:"layoutCall,omitempty"`
+	Class            string                `json:"class,omitempty"`
+	Style            string                `json:"style,omitempty"`
+	DesignProperties []DesignPropertyValue `json:"designProperties,omitempty"`
 }
 
 // GetName returns the page template's name.
@@ -230,11 +239,13 @@ func (pt *PageTemplate) GetContainerID() model.ID {
 	return pt.ContainerID
 }
 
-// PageTemplateType represents the type of page template.
+// PageTemplateType is the kind of page a template starts: the suffix-free
+// name of its TemplateType element (Forms$RegularPageTemplateType, …).
 type PageTemplateType string
 
 const (
-	PageTemplateTypeStandard PageTemplateType = "Standard"
+	PageTemplateTypeRegular  PageTemplateType = "Regular"
 	PageTemplateTypeEdit     PageTemplateType = "Edit"
 	PageTemplateTypeSelect   PageTemplateType = "Select"
+	PageTemplateTypeOverview PageTemplateType = "Overview"
 )

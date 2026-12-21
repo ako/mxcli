@@ -31,6 +31,7 @@ Object Types:
   snippet      Dump a snippet
   layout       Dump a layout
   building-block Dump a building block
+  page-template  Dump a page template
   constant     Dump a constant
 
 Examples:
@@ -348,7 +349,7 @@ func formatValue(val any) string {
 }
 
 func init() {
-	bsonDumpCmd.Flags().StringP("type", "t", "page", "Object type: page, microflow, nanoflow, enumeration, snippet, layout, building-block, constant")
+	bsonDumpCmd.Flags().StringP("type", "t", "page", "Object type: page, microflow, nanoflow, enumeration, snippet, layout, building-block, page-template, constant")
 	bsonDumpCmd.Flags().StringP("object", "o", "", "Object qualified name to dump (e.g., Module.PageName)")
 	bsonDumpCmd.Flags().BoolP("list", "l", false, "List all objects of the specified type")
 	bsonDumpCmd.Flags().StringSliceP("compare", "c", nil, "Compare two objects: --compare Obj1,Obj2")

@@ -79,6 +79,7 @@ var createOrReplaceCases = map[string]string{
 	"layout":                      "layout M.App_Default (layouttype: 'Responsive') { placeholder Main }",
 	"snippet":                     "snippet M.CustomerInfo { dynamictext t (Content: 'x') }",
 	"buildingblock":               "building block M.BB_Card (DisplayName: 'Card') { dynamictext t (Content: 'x') }",
+	"pagetemplate":                "page template M.PT (Layout: Atlas_Core.Atlas_Default) { dynamictext t (Content: 'x') }",
 	"enumeration":                 "enumeration M.Color (Red 'Red');",
 	"validationrule":              "validation rule for M.Customer.Email regex M.EmailPattern error message 'Invalid';",
 	"databaseconnection":          "database connection M.Erp (Type: 'PostgreSQL', ConnectionString: @M.DbUrl, Username: @M.DbUser, Password: @M.DbPass);",

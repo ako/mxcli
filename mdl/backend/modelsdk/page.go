@@ -3,6 +3,8 @@
 package modelsdkbackend
 
 import (
+	"strings"
+
 	"github.com/mendixlabs/mxcli/modelsdk/element"
 	genDT "github.com/mendixlabs/mxcli/modelsdk/gen/datatypes"
 	genPg "github.com/mendixlabs/mxcli/modelsdk/gen/pages"
@@ -61,13 +63,35 @@ func (b *Backend) ListPageTemplates() ([]*pages.PageTemplate, error) {
 
 func pageTemplateFromGen(pt *genPg.PageTemplate, containerID model.ID) *pages.PageTemplate {
 	out := &pages.PageTemplate{
-		ContainerID:   containerID,
-		Name:          pt.Name(),
-		Documentation: pt.Documentation(),
+		ContainerID:            containerID,
+		Name:                   pt.Name(),
+		Documentation:          pt.Documentation(),
+		Excluded:               pt.Excluded(),
+		DisplayName:            pt.DisplayName(),
+		TemplateCategory:       pt.TemplateCategory(),
+		TemplateCategoryWeight: int(pt.TemplateCategoryWeight()),
+		TemplateType:           pageTemplateTypeFromStorage(pt.TemplateType()),
+	}
+	if lc, ok := pt.LayoutCall().(*genPg.LayoutCall); ok && lc != nil {
+		out.LayoutName = lc.LayoutQualifiedName()
 	}
 	out.ID = model.ID(pt.ID())
 	out.TypeName = "Forms$PageTemplate"
 	return out
+}
+
+// pageTemplateTypeFromStorage names a template's TemplateType element by its
+// storage name minus the "Forms$" prefix and "PageTemplateType" suffix:
+// Forms$EditPageTemplateType is Edit. A template without one is Regular.
+func pageTemplateTypeFromStorage(el element.Element) pages.PageTemplateType {
+	if el == nil {
+		return pages.PageTemplateTypeRegular
+	}
+	name := strings.TrimSuffix(strings.TrimPrefix(el.TypeName(), "Forms$"), "PageTemplateType")
+	if name == "" {
+		return pages.PageTemplateTypeRegular
+	}
+	return pages.PageTemplateType(name)
 }
 
 // GetPage decodes the page whose ID is id, and no other (#1850).

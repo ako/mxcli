@@ -50,6 +50,32 @@ func (b *Builder) ExitCreateBuildingBlockStatement(ctx *parser.CreateBuildingBlo
 	b.statements = append(b.statements, stmt)
 }
 
+// ExitCreatePageTemplateStatement builds `create page template …`
+// (ako/mxcli#2579): a property block and a page body, placeholders included.
+func (b *Builder) ExitCreatePageTemplateStatement(ctx *parser.CreatePageTemplateStatementContext) {
+	stmt := &ast.CreatePageTemplateStmt{Properties: map[string]any{}}
+	if qn := ctx.QualifiedName(); qn != nil {
+		stmt.Name = buildQualifiedName(qn)
+	}
+	if sl := ctx.STRING_LITERAL(); sl != nil {
+		stmt.Folder = unquoteStringLit(sl)
+	}
+	if createStmt := findParentCreateStatement(ctx); createStmt != nil {
+		stmt.IsModify = createStmt.OR() != nil
+		stmt.Documentation, stmt.DocumentationSet = findDocComment(ctx)
+	}
+	if props := ctx.WidgetPropertiesV3(); props != nil {
+		holder := &ast.WidgetV3{Properties: map[string]any{}}
+		parseWidgetPropertiesV3(props, holder, b)
+		stmt.Properties = holder.Properties
+	}
+	if bodyCtx := ctx.PageBodyV3(); bodyCtx != nil {
+		stmt.Widgets = buildPageBodyV3(bodyCtx, b)
+		stmt.Placeholders = buildPagePlaceholdersV3(bodyCtx, b)
+	}
+	b.statements = append(b.statements, stmt)
+}
+
 // buildPageParameters converts page parameter list to []ast.PageParameter.
 func buildPageParameters(ctx parser.IPageParameterListContext) []ast.PageParameter {
 	if ctx == nil {

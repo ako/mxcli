@@ -244,6 +244,11 @@ func (unsupportedBackend) CreatePage(_ *pages.Page) (err0 error) {
 	return
 }
 
+func (unsupportedBackend) CreatePageTemplate(_ *pages.PageTemplate) (err0 error) {
+	err0 = errUnsupported("CreatePageTemplate")
+	return
+}
+
 func (unsupportedBackend) CreatePublishedODataService(_ *model.PublishedODataService) (err0 error) {
 	err0 = errUnsupported("CreatePublishedODataService")
 	return
@@ -471,6 +476,11 @@ func (unsupportedBackend) DeleteNanoflow(_ model.ID) (err0 error) {
 
 func (unsupportedBackend) DeletePage(_ model.ID) (err0 error) {
 	err0 = errUnsupported("DeletePage")
+	return
+}
+
+func (unsupportedBackend) DeletePageTemplate(_ model.ID) (err0 error) {
+	err0 = errUnsupported("DeletePageTemplate")
 	return
 }
 
@@ -1483,6 +1493,11 @@ func (unsupportedBackend) UpdateOqlQueriesForMovedEntity(_ string, _ string) (r0
 
 func (unsupportedBackend) UpdatePage(_ *pages.Page) (err0 error) {
 	err0 = errUnsupported("UpdatePage")
+	return
+}
+
+func (unsupportedBackend) UpdatePageTemplate(_ *pages.PageTemplate) (err0 error) {
+	err0 = errUnsupported("UpdatePageTemplate")
 	return
 }
 

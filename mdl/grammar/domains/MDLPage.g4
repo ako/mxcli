@@ -63,6 +63,18 @@ createBuildingBlockStatement
       LBRACE pageBodyV3 RBRACE
     ;
 
+// A page template is the starting point Studio Pro offers for a new page:
+// Forms$PageTemplate, a layout call like a page's under a toolbox header
+// (ako/mxcli#2579). The property block carries Layout, DisplayName, Category,
+// CategoryWeight, TemplateType (Regular | Edit | Select | Overview), Class and
+// Style; the body is a page body, placeholders included.
+createPageTemplateStatement
+    : PAGE TEMPLATE ifNotExists? qualifiedName
+      (FOLDER STRING_LITERAL)?
+      widgetPropertiesV3?
+      LBRACE pageBodyV3 RBRACE
+    ;
+
 snippetOptions: snippetOption+ ;
 // R9: the folder is a clause after the name; after the header is its old place.
 snippetOption: FOLDER STRING_LITERAL /* @alias MDL-DEPR134 */ ;

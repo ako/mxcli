@@ -156,6 +156,27 @@ func (m *MockBackend) ListPageTemplates() ([]*pages.PageTemplate, error) {
 	return nil, nil
 }
 
+func (m *MockBackend) CreatePageTemplate(pt *pages.PageTemplate) error {
+	if m.CreatePageTemplateFunc != nil {
+		return m.CreatePageTemplateFunc(pt)
+	}
+	return nil
+}
+
+func (m *MockBackend) UpdatePageTemplate(pt *pages.PageTemplate) error {
+	if m.UpdatePageTemplateFunc != nil {
+		return m.UpdatePageTemplateFunc(pt)
+	}
+	return nil
+}
+
+func (m *MockBackend) DeletePageTemplate(id model.ID) error {
+	if m.DeletePageTemplateFunc != nil {
+		return m.DeletePageTemplateFunc(id)
+	}
+	return nil
+}
+
 func (m *MockBackend) LayoutPlaceholders(id model.ID) ([]string, error) {
 	if m.LayoutPlaceholdersFunc != nil {
 		return m.LayoutPlaceholdersFunc(id)

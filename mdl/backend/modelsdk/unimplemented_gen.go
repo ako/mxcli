@@ -204,6 +204,10 @@ func (unimplemented) CreatePage(_ *pages.Page) error {
 	return errUnimplemented("CreatePage")
 }
 
+func (unimplemented) CreatePageTemplate(_ *pages.PageTemplate) error {
+	return errUnimplemented("CreatePageTemplate")
+}
+
 func (unimplemented) CreatePublishedODataService(_ *model.PublishedODataService) error {
 	return errUnimplemented("CreatePublishedODataService")
 }
@@ -387,6 +391,10 @@ func (unimplemented) DeleteNanoflow(_ model.ID) error {
 
 func (unimplemented) DeletePage(_ model.ID) error {
 	return errUnimplemented("DeletePage")
+}
+
+func (unimplemented) DeletePageTemplate(_ model.ID) error {
+	return errUnimplemented("DeletePageTemplate")
 }
 
 func (unimplemented) DeletePublishedODataService(_ model.ID) error {
@@ -1325,6 +1333,10 @@ func (unimplemented) UpdateOqlQueriesForMovedEntity(_ string, _ string) (int, er
 
 func (unimplemented) UpdatePage(_ *pages.Page) error {
 	return errUnimplemented("UpdatePage")
+}
+
+func (unimplemented) UpdatePageTemplate(_ *pages.PageTemplate) error {
+	return errUnimplemented("UpdatePageTemplate")
 }
 
 func (unimplemented) UpdateProjectSettings(_ *model.ProjectSettings) error {

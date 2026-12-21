@@ -148,6 +148,12 @@ func registerPageHandlers(r *Registry) {
 	r.Register(&ast.DropBuildingBlockStmt{}, func(ctx *ExecContext, stmt ast.Statement) error {
 		return execDropBuildingBlock(ctx, stmt.(*ast.DropBuildingBlockStmt))
 	})
+	r.Register(&ast.CreatePageTemplateStmt{}, func(ctx *ExecContext, stmt ast.Statement) error {
+		return execCreatePageTemplate(ctx, stmt.(*ast.CreatePageTemplateStmt))
+	})
+	r.Register(&ast.DropPageTemplateStmt{}, func(ctx *ExecContext, stmt ast.Statement) error {
+		return execDropPageTemplate(ctx, stmt.(*ast.DropPageTemplateStmt))
+	})
 	r.Register(&ast.DropJavaActionStmt{}, func(ctx *ExecContext, stmt ast.Statement) error {
 		return execDropJavaAction(ctx, stmt.(*ast.DropJavaActionStmt))
 	})

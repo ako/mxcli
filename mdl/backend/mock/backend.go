@@ -146,6 +146,9 @@ type MockBackend struct {
 	UpdateBuildingBlockFunc func(bb *pages.BuildingBlock) error
 	DeleteBuildingBlockFunc func(id model.ID) error
 	ListPageTemplatesFunc   func() ([]*pages.PageTemplate, error)
+	CreatePageTemplateFunc  func(pt *pages.PageTemplate) error
+	UpdatePageTemplateFunc  func(pt *pages.PageTemplate) error
+	DeletePageTemplateFunc  func(id model.ID) error
 
 	// EnumerationBackend
 	ListEnumerationsFunc  func() ([]*model.Enumeration, error)
