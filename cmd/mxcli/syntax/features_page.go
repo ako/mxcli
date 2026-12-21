@@ -812,7 +812,7 @@ CREATE BUILDING BLOCK DesignSystem.BB_Card
 	Register(SyntaxFeature{
 		Path:     "pagetemplate.create",
 		Summary:  "Create, replace and drop page templates (Forms$PageTemplate)",
-		Features: []string{"pages/page_template_overview"},
+		Features: []string{"pages/page_template_overview", "pages/page_template_workflow"},
 		Keywords: []string{
 			"create page template", "drop page template", "author page template",
 			"design system", "new page dialog", "template type",
@@ -820,7 +820,7 @@ CREATE BUILDING BLOCK DesignSystem.BB_Card
 		Syntax: `[/** documentation */]
 CREATE [OR MODIFY] PAGE TEMPLATE Module.Name [FOLDER 'path']
   ( Layout: Module.Layout
-    [, TemplateType: Regular | Edit | Select | Overview]
+    [, TemplateType: Regular | Edit | Select | Overview | UserTask | WorkflowOverview]
     [, DisplayName: '…'] [, Category: '…'] [, CategoryWeight: n]
     [, Class: '…'] [, Style: '…'] [, DesignProperties: [ … ]] )
 {
@@ -833,7 +833,8 @@ DROP PAGE TEMPLATE [IF EXISTS] Module.Name;
 -- DisplayName is the caption in the "Create page" dialog, Category its group
 -- and CategoryWeight the group's order. TemplateType says which kind of page
 -- it starts (Edit for a data view editing an object, Select for a selection
--- page, Overview for a list); it defaults to Regular.
+-- page, Overview for a list, UserTask and WorkflowOverview for workflow
+-- pages); it defaults to Regular.
 -- DESCRIBE PAGE TEMPLATE prints this statement, and re-running it leaves the
 -- template unchanged. OR MODIFY keeps what it does not state: a header key
 -- left out, the layout, the folder, the thumbnail (Studio Pro's preview image,

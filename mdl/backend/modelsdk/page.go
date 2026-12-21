@@ -87,7 +87,9 @@ func pageTemplateTypeFromStorage(el element.Element) pages.PageTemplateType {
 	if el == nil {
 		return pages.PageTemplateTypeRegular
 	}
-	name := strings.TrimSuffix(strings.TrimPrefix(el.TypeName(), "Forms$"), "PageTemplateType")
+	// The workflow kinds drop "Page": Forms$UserTaskTemplateType.
+	name := strings.TrimPrefix(el.TypeName(), "Forms$")
+	name = strings.TrimSuffix(strings.TrimSuffix(name, "PageTemplateType"), "TemplateType")
 	if name == "" {
 		return pages.PageTemplateTypeRegular
 	}

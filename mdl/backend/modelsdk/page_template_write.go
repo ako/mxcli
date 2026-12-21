@@ -44,6 +44,10 @@ func newPageTemplateType(t pages.PageTemplateType) (element.Element, error) {
 		el = genPg.NewSelectPageTemplateType()
 	case pages.PageTemplateTypeOverview:
 		el = genPg.NewOverviewPageTemplateType()
+	case pages.PageTemplateTypeUserTask:
+		el = genPg.NewUserTaskTemplateType()
+	case pages.PageTemplateTypeWorkflowOverview:
+		el = genPg.NewWorkflowOverviewTemplateType()
 	default:
 		return nil, fmt.Errorf("unknown page template type %q", t)
 	}

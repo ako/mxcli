@@ -171,10 +171,12 @@ func describePageTemplate(ctx *ExecContext, name ast.QualifiedName) error {
 
 // pageTemplateTypes are the TemplateType spellings, by lower-case key.
 var pageTemplateTypes = map[string]pages.PageTemplateType{
-	"regular":  pages.PageTemplateTypeRegular,
-	"edit":     pages.PageTemplateTypeEdit,
-	"select":   pages.PageTemplateTypeSelect,
-	"overview": pages.PageTemplateTypeOverview,
+	"regular":          pages.PageTemplateTypeRegular,
+	"edit":             pages.PageTemplateTypeEdit,
+	"select":           pages.PageTemplateTypeSelect,
+	"overview":         pages.PageTemplateTypeOverview,
+	"usertask":         pages.PageTemplateTypeUserTask,
+	"workflowoverview": pages.PageTemplateTypeWorkflowOverview,
 }
 
 // pageTemplateHeader reads the header keys of `create page template` onto pt,
@@ -207,7 +209,7 @@ func pageTemplateHeader(s *ast.CreatePageTemplateStmt, pt *pages.PageTemplate, p
 		case "templatetype":
 			t, ok := pageTemplateTypes[strings.ToLower(fmt.Sprint(val))]
 			if !ok {
-				return mdlerrors.NewValidationf("page template %s: TemplateType is Regular, Edit, Select or Overview, not %v", s.Name, val)
+				return mdlerrors.NewValidationf("page template %s: TemplateType is Regular, Edit, Select, Overview, UserTask or WorkflowOverview, not %v", s.Name, val)
 			}
 			pt.TemplateType = t
 		case "class":

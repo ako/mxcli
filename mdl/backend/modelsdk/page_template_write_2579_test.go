@@ -138,3 +138,30 @@ func decodeForTest(t *testing.T, contents []byte) element.Element {
 	}
 	return el
 }
+
+// Every template kind round-trips between its MDL name and its storage type —
+// the workflow kinds drop "Page" (Forms$UserTaskTemplateType), which the
+// reader first named "UserTaskTemplateType" and the writer refused (TestApp's
+// WorkflowCommons.UserTask_Basic).
+func TestPageTemplateType_EveryKindRoundTrips_2579(t *testing.T) {
+	for kind, storage := range map[pages.PageTemplateType]string{
+		pages.PageTemplateTypeRegular:          "Forms$RegularPageTemplateType",
+		pages.PageTemplateTypeEdit:             "Forms$EditPageTemplateType",
+		pages.PageTemplateTypeSelect:           "Forms$SelectPageTemplateType",
+		pages.PageTemplateTypeOverview:         "Forms$OverviewPageTemplateType",
+		pages.PageTemplateTypeUserTask:         "Forms$UserTaskTemplateType",
+		pages.PageTemplateTypeWorkflowOverview: "Forms$WorkflowOverviewTemplateType",
+	} {
+		el, err := newPageTemplateType(kind)
+		if err != nil {
+			t.Errorf("%s: %v", kind, err)
+			continue
+		}
+		if el.TypeName() != storage {
+			t.Errorf("%s writes %s, want %s", kind, el.TypeName(), storage)
+		}
+		if got := pageTemplateTypeFromStorage(el); got != kind {
+			t.Errorf("%s reads back as %s", storage, got)
+		}
+	}
+}

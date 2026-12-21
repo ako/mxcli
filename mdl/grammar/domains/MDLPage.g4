@@ -66,7 +66,8 @@ createBuildingBlockStatement
 // A page template is the starting point Studio Pro offers for a new page:
 // Forms$PageTemplate, a layout call like a page's under a toolbox header
 // (ako/mxcli#2579). The property block carries Layout, DisplayName, Category,
-// CategoryWeight, TemplateType (Regular | Edit | Select | Overview), Class and
+// CategoryWeight, TemplateType (Regular | Edit | Select | Overview | UserTask |
+// WorkflowOverview), Class and
 // Style; the body is a page body, placeholders included.
 createPageTemplateStatement
     : PAGE TEMPLATE ifNotExists? qualifiedName

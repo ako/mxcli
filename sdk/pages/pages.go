@@ -248,4 +248,7 @@ const (
 	PageTemplateTypeEdit     PageTemplateType = "Edit"
 	PageTemplateTypeSelect   PageTemplateType = "Select"
 	PageTemplateTypeOverview PageTemplateType = "Overview"
+	// The workflow kinds: a user task page and a workflow overview page.
+	PageTemplateTypeUserTask         PageTemplateType = "UserTask"
+	PageTemplateTypeWorkflowOverview PageTemplateType = "WorkflowOverview"
 )

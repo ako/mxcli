@@ -27,20 +27,17 @@ var documentTypeGates = []statementTypeGate{
 				"this version has no overview page templates: use TemplateType: Regular, or upgrade the project"},
 			types: []string{"Forms$OverviewPageTemplateType"},
 		},
-		applies: func(stmt ast.Statement) bool {
-			s, ok := stmt.(*ast.CreatePageTemplateStmt)
-			if !ok {
-				return false
-			}
-			for k, v := range s.Properties {
-				if strings.EqualFold(k, "TemplateType") {
-					if str, ok := v.(string); ok && strings.EqualFold(str, "overview") {
-						return true
-					}
-				}
-			}
-			return false
+		applies: func(stmt ast.Statement) bool { return pageTemplateTypeIs(stmt, "overview") },
+	},
+	{
+		// The workflow page templates (a user task page, a workflow overview)
+		// are as old as workflows: 9.0.2.
+		typeGate: typeGate{
+			versionGate: versionGate{"pages", "page_template_workflow", "page template (TemplateType: UserTask | WorkflowOverview)",
+				"this version has no workflow page templates: use TemplateType: Regular, or upgrade the project"},
+			types: []string{"Forms$UserTaskTemplateType", "Forms$WorkflowOverviewTemplateType"},
 		},
+		applies: func(stmt ast.Statement) bool { return pageTemplateTypeIs(stmt, "usertask", "workflowoverview") },
 	},
 	{
 		// create page has the same row in its own case; an alter adds one
@@ -534,4 +531,25 @@ func restClientOperations(stmt ast.Statement) []*ast.RestOperationDef {
 func openAPIRestClient(stmt ast.Statement) bool {
 	s, ok := stmt.(*ast.CreateRestClientStmt)
 	return ok && s.OpenApiPath != ""
+}
+
+// pageTemplateTypeIs reports a create page template whose TemplateType is one
+// of kinds (lower case).
+func pageTemplateTypeIs(stmt ast.Statement, kinds ...string) bool {
+	s, ok := stmt.(*ast.CreatePageTemplateStmt)
+	if !ok {
+		return false
+	}
+	for k, v := range s.Properties {
+		if !strings.EqualFold(k, "TemplateType") {
+			continue
+		}
+		str, _ := v.(string)
+		for _, kind := range kinds {
+			if strings.EqualFold(str, kind) {
+				return true
+			}
+		}
+	}
+	return false
 }
