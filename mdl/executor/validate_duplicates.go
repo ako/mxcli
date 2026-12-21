@@ -345,6 +345,12 @@ func renameDocType(objectType string) string {
 		return "workflow"
 	case "javaaction":
 		return "javaaction"
+	case "importmapping":
+		return "import-mapping"
+	case "exportmapping":
+		return "export-mapping"
+	case "jsonstructure":
+		return "json-structure"
 	}
 	return ""
 }
