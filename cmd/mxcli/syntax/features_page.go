@@ -810,8 +810,9 @@ CREATE BUILDING BLOCK DesignSystem.BB_Card
 
 	// ako/mxcli#2579: a design system built headless needs its page templates.
 	Register(SyntaxFeature{
-		Path:    "pagetemplate.create",
-		Summary: "Create, replace and drop page templates (Forms$PageTemplate)",
+		Path:     "pagetemplate.create",
+		Summary:  "Create, replace and drop page templates (Forms$PageTemplate)",
+		Features: []string{"pages/page_template_overview"},
 		Keywords: []string{
 			"create page template", "drop page template", "author page template",
 			"design system", "new page dialog", "template type",
