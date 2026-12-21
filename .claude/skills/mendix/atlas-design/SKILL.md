@@ -15,14 +15,14 @@ description: "Make a Mendix app look designed rather than default-Atlas: layout,
 | 60-77 | Contents |
 | 78-97 | The thesis: be Atlas-first |
 | 98-156 | The 4-layer architecture |
-| 157-222 | The workflow: discover → inspect → use |
-| 223-240 | Brand re-tune (Layer 1) — where most of the win is |
-| 241-326 | Layer 1 in practice — start from the shipped theme |
-| 327-367 | Dark mode — Mendix 11 makes this cheap |
-| 368-410 | Verify at runtime — this is mandatory |
-| 411-474 | Gotchas catalog |
-| 475-492 | Validation Checklist |
-| 493-500 | Related skills |
+| 157-225 | The workflow: discover → inspect → use |
+| 226-243 | Brand re-tune (Layer 1) — where most of the win is |
+| 244-329 | Layer 1 in practice — start from the shipped theme |
+| 330-370 | Dark mode — Mendix 11 makes this cheap |
+| 371-413 | Verify at runtime — this is mandatory |
+| 414-477 | Gotchas catalog |
+| 478-495 | Validation Checklist |
+| 496-503 | Related skills |
 
 <!-- /skill-index -->
 # Atlas Design — Make a Mendix App Look Designed, Not Bland
@@ -212,6 +212,9 @@ bind it, e.g. `alter page Sales.CustomerOverview { set (ContentParams: ({1} = Na
 > `CATALOG.building_blocks`) **and** instantiation (`USE BUILDING BLOCK`) both work
 > today. `use building block` v1 is **deep-copy + optional `as <prefix>`**; configure
 > the copy afterwards with `alter page` (an inline override block is a proposed v1.1).
+> Your own blocks for the toolbox are written with `create [or modify] building block
+> Module.Name (DisplayName: '…', Category: '…') { <widgets as in create snippet> };`
+> and removed with `drop building block`; `describe building block` prints that form.
 
 **When to *mirror* instead.** *Mirroring* — reproducing a block's tree by hand with
 `create page`/`alter page` + the same classes and design properties (see below) — is

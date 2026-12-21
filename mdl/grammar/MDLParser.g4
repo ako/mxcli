@@ -247,6 +247,7 @@ createStatement
       | createPageStatement
       | createLayoutStatement
       | createSnippetStatement
+      | createBuildingBlockStatement
       | createEnumerationStatement
       | createValidationRuleStatement
       | createDatabaseConnectionStatement
@@ -990,6 +991,7 @@ dropStatement
     | DROP PAGE ifExists? qualifiedName
     | DROP LAYOUT ifExists? qualifiedName
     | DROP SNIPPET ifExists? qualifiedName
+    | DROP BUILDING BLOCK ifExists? qualifiedName
     | DROP MENU_KW ifExists? qualifiedName
     | DROP MODULE ifExists? qualifiedName
     | DROP taskQueueKw ifExists? qualifiedName

@@ -160,6 +160,8 @@ func rawUnitBSONType(objectType string) string {
 		return "Forms$Snippet"
 	case "layout":
 		return "Forms$Layout"
+	case "buildingblock", "building-block":
+		return "Forms$BuildingBlock"
 	case "constant":
 		return "Constants$Constant"
 	case "workflow":

@@ -187,6 +187,15 @@ type BuildingBlock struct {
 	TemplateCategory string   `json:"templateCategory,omitempty"`
 	Widget           Widget   `json:"widget,omitempty"`
 	TemplateID       string   `json:"templateId,omitempty"`
+	// TemplateCategoryWeight orders the category in Studio Pro's toolbox.
+	TemplateCategoryWeight int `json:"templateCategoryWeight,omitempty"`
+	// Excluded mirrors Studio Pro's "Exclude from project", carried on a
+	// rewrite (#914).
+	Excluded bool `json:"excluded,omitempty"`
+	// Widgets is the block's widget tree, a flat list as a snippet's. Set when
+	// writing (ako/mxcli#2579); the reader leaves it empty, describe reads the
+	// raw unit.
+	Widgets []Widget `json:"widgets,omitempty"`
 }
 
 // GetName returns the building block's name.

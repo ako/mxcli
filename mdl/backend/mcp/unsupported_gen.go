@@ -114,6 +114,11 @@ func (unsupportedBackend) CreateAssociation(_ model.ID, _ *domainmodel.Associati
 	return
 }
 
+func (unsupportedBackend) CreateBuildingBlock(_ *pages.BuildingBlock) (err0 error) {
+	err0 = errUnsupported("CreateBuildingBlock")
+	return
+}
+
 func (unsupportedBackend) CreateBusinessEventService(_ *model.BusinessEventService) (err0 error) {
 	err0 = errUnsupported("CreateBusinessEventService")
 	return
@@ -321,6 +326,11 @@ func (unsupportedBackend) DeleteAssociation(_ model.ID, _ model.ID) (err0 error)
 
 func (unsupportedBackend) DeleteAttribute(_ model.ID, _ model.ID, _ model.ID) (err0 error) {
 	err0 = errUnsupported("DeleteAttribute")
+	return
+}
+
+func (unsupportedBackend) DeleteBuildingBlock(_ model.ID) (err0 error) {
+	err0 = errUnsupported("DeleteBuildingBlock")
 	return
 }
 
@@ -1328,6 +1338,11 @@ func (unsupportedBackend) UpdateAllowedRoles(_ model.ID, _ []string) (err0 error
 
 func (unsupportedBackend) UpdateAttribute(_ model.ID, _ model.ID, _ *domainmodel.Attribute) (err0 error) {
 	err0 = errUnsupported("UpdateAttribute")
+	return
+}
+
+func (unsupportedBackend) UpdateBuildingBlock(_ *pages.BuildingBlock) (err0 error) {
+	err0 = errUnsupported("UpdateBuildingBlock")
 	return
 }
 

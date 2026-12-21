@@ -169,6 +169,9 @@ func (b *Backend) ListBuildingBlocks() ([]*pages.BuildingBlock, error) {
 			DisplayName:      u.Element.DisplayName(),
 			Platform:         u.Element.Platform(),
 			TemplateCategory: u.Element.TemplateCategory(),
+			// Read so a rewrite carries them (ako/mxcli#2579).
+			TemplateCategoryWeight: int(u.Element.TemplateCategoryWeight()),
+			Excluded:               u.Element.Excluded(),
 		}
 		bb.ID = model.ID(u.Element.ID())
 		out = append(out, bb)

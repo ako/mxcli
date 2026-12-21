@@ -176,6 +176,7 @@ func init() {
 			"-- Pages and resources\n" +
 			"DROP PAGE Module.Name;\n" +
 			"DROP SNIPPET Module.Name;\n" +
+			"DROP BUILDING BLOCK Module.Name;\n" +
 			"DROP LAYOUT Module.Name;\n" +
 			"DROP MENU Module.Name;\n" +
 			"DROP IMAGE COLLECTION Module.Name;\n\n" +

@@ -100,6 +100,10 @@ func (unimplemented) CreateAssociation(_ model.ID, _ *domainmodel.Association) e
 	return errUnimplemented("CreateAssociation")
 }
 
+func (unimplemented) CreateBuildingBlock(_ *pages.BuildingBlock) error {
+	return errUnimplemented("CreateBuildingBlock")
+}
+
 func (unimplemented) CreateBusinessEventService(_ *model.BusinessEventService) error {
 	return errUnimplemented("CreateBusinessEventService")
 }
@@ -267,6 +271,10 @@ func (unimplemented) DeleteAssociation(_ model.ID, _ model.ID) error {
 
 func (unimplemented) DeleteAttribute(_ model.ID, _ model.ID, _ model.ID) error {
 	return errUnimplemented("DeleteAttribute")
+}
+
+func (unimplemented) DeleteBuildingBlock(_ model.ID) error {
+	return errUnimplemented("DeleteBuildingBlock")
 }
 
 func (unimplemented) DeleteBusinessEventService(_ model.ID) error {
@@ -1200,6 +1208,10 @@ func (unimplemented) UpdateAllowedRoles(_ model.ID, _ []string) error {
 
 func (unimplemented) UpdateAttribute(_ model.ID, _ model.ID, _ *domainmodel.Attribute) error {
 	return errUnimplemented("UpdateAttribute")
+}
+
+func (unimplemented) UpdateBuildingBlock(_ *pages.BuildingBlock) error {
+	return errUnimplemented("UpdateBuildingBlock")
 }
 
 func (unimplemented) UpdateBusinessEventService(_ *model.BusinessEventService) error {
