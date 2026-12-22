@@ -794,6 +794,7 @@ navigationClause
  *   drop home page for Administrator;
  *   set login page Shop.Login;      drop login page;
  *   set not found page Shop.Oops;   drop not found page;
+ *   set sync Shop.OrderLine never;  drop sync Shop.Legacy;
  * }
  * ```
  *
@@ -810,6 +811,11 @@ alterNavigationOperation
     | DROP LOGIN PAGE SEMICOLON?
     | SET NOT FOUND PAGE qualifiedName SEMICOLON?
     | DROP NOT FOUND PAGE SEMICOLON?
+    // One line of the profile's SYNC ( … ) block, in place (ako/mxcli#2620):
+    // `set` is the line `create navigation` takes, so describe output pastes
+    // after it; it changes a stored entity's mode or appends a new one.
+    | SET navSyncDef
+    | DROP SYNC qualifiedName SEMICOLON?
     ;
 
 alterMenuOperation
