@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- **`check` refuses a name Mendix does not allow** (ako/mxcli#1258). A quoted name such as `"1abc"`, `"a-b"`, `"a b"` or `"café"` passed `check` and `exec`, because quoting gets a name past the MDL parser. MxBuild 11.18.0 then reported CE7247 "The name '1abc' is not valid. Names should start with a letter or underscore and can only contain letters, digits and underscores." It does so on every element kind measured: attributes, entities, associations, enumerations and their values, constants, modules, microflows, nanoflows, pages, snippets, workflows and Java actions, and on `rename` and `alter entity … add attribute` too. `check` now reports these as MDL145. A name starting with an underscore, and digits after the first character, stay valid.
 - **`check -p` refuses more microflow and nanoflow mistakes the build rejects** (ako/mxcli#1258). Each of these passed `check -p`, and MxBuild 11.18.0 then failed the build:
   - A `loop` over an Integer, a Decimal or a String (CE0100).
   - A variable declared in one branch of an `if` or a `case` and used after it, when another branch reaches the code after it too (CE0108, MDL005 now an error). When every other branch returns, the variable is in scope after the split and builds; MDL005 no longer warns about that.
