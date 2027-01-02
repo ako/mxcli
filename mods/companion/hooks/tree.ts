@@ -104,6 +104,16 @@ export const diagramView = (svg: string, view: DiagramZoom, columnPx: number) =>
 // rest, so a tree that reaches it arrived cut off (#2601).
 export const OUTPUT_LIMIT_BYTES = 4 * 1024 * 1024
 
+// touchesWorkflow is a Bash command running `mxcli workflow …`: the open runs
+// may have changed, so the band re-reads them.
+export const touchesWorkflow = (command: string): boolean => /(^|[\s/;&|(])mxcli\s+(.*\s)?workflow\b/.test(command)
+
+// gateLine renders a run's last gate results as one short line.
+export const gateLine = (last: readonly { gate: string; status: string }[] | null): string =>
+  last === null || last.length === 0
+    ? 'not checked yet'
+    : last.map(r => `${r.status === 'pass' ? '✓' : r.status === 'warn' ? '!' : '✗'} ${r.gate}`).join('  ')
+
 // parseTree reads `mxcli project-tree` output.
 export const parseTree = (stdout: string): TreeNode[] => {
   const start = stdout.indexOf('[')
